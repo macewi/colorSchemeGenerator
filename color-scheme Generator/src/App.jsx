@@ -1,5 +1,6 @@
 import { useState,useEffect } from 'react'
 
+
 import './App.css'
 
 function App() {
@@ -21,13 +22,14 @@ colorsReturned.length>0&&colorsReturned.map(color=><div key={color.hex.value}sty
 
   return (
     <>
-      
+    <div className = "header">
       <input type="color" value = {colorPicked} onChange={(e)=>{
         setColorPicked(e.target.value)
         console.log(colorPicked)
         }}/>
+       
 
-      <label htmlFor="select-mode">Choose Mode</label>
+      {/* <label htmlFor="select-mode">Choose Mode</label> */}
       <select name="mode" id="select-mode" value={mode} onChange={(e)=>{
         setMode(e.target.value)
         }}>
@@ -43,17 +45,20 @@ colorsReturned.length>0&&colorsReturned.map(color=><div key={color.hex.value}sty
       
       <button onClick={()=>{setGetColor(prevGetColor=>!prevGetColor)}}>Get color scheme</button>
 
-
-       {colorsReturned.length>0&& <>
-       <div style={{backgroundColor:`${colorsReturned[0].hex.value}`}}>{colorsReturned[0].hex.value}</div>
-       <div style={{backgroundColor:`${colorsReturned[1].hex.value}`}}>{colorsReturned[1].hex.value}</div>
-       <div style={{backgroundColor:`${colorsReturned[2].hex.value}`}}>{colorsReturned[2].hex.value}</div>
-       <div style={{backgroundColor:`${colorsReturned[3].hex.value}`}}>{colorsReturned[3].hex.value}</div>
-       <div style={{backgroundColor:`${colorsReturned[4].hex.value}`}}>{colorsReturned[4].hex.value}</div>
-       </>}
+    </div>
       
-         
+      
 
+        <div className = "color-box-set">
+          {colorsReturned.length>0&& <>
+       <div className = "color-box" style={{backgroundColor:`${colorsReturned[0].hex.value}`}}>{colorsReturned[0].hex.value}</div>
+       <div className = "color-box" style={{backgroundColor:`${colorsReturned[1].hex.value}`}}>{colorsReturned[1].hex.value}</div>
+       <div className = "color-box" style={{backgroundColor:`${colorsReturned[2].hex.value}`}}>{colorsReturned[2].hex.value}</div>
+       <div className = "color-box" style={{backgroundColor:`${colorsReturned[3].hex.value}`}}>{colorsReturned[3].hex.value}</div>
+       <div className = "color-box" style={{backgroundColor:`${colorsReturned[4].hex.value}`}}>{colorsReturned[4].hex.value}</div>
+       </>}
+        </div>
+       
 
     </>
   )
